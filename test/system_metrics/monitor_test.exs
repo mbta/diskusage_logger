@@ -4,8 +4,7 @@ defmodule DiskUsageLogger.MonitorTest do
   describe "DiskUsageLogger.Monitor" do
 
     test "start_link/0"  do
-      {status, pid} = DiskUsageLogger.Monitor.start_link()
-      assert status == :ok
+      pid = start_link_supervised!(DiskUsageLogger.Monitor)
       assert Process.alive?(pid)
     end
 
