@@ -4,7 +4,7 @@ defmodule SystemMetrics.Mixfile do
   def project do
     [
       app: :diskusage_logger,
-      version: "1.0.0",
+      version: "2.0.0",
       elixir: "~> 1.20",
       description: "A service that logs disk usage each minute",
       build_embedded: Mix.env() == :prod,
