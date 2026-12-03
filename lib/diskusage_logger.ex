@@ -7,12 +7,11 @@ defmodule DiskUsageLogger do
   use Application
 
   def start(_type, _args) do
-    import Supervisor.Spec, warn: false
-
     # define workers and child supervisors to be supervised
     children = [
-      worker(DiskUsageLogger.Monitor, [])
+      DiskUsageLogger.Monitor
     ]
+
     opts = [strategy: :one_for_one, name: DiskUsageLogger.Supervisor]
     Supervisor.start_link(children, opts)
   end

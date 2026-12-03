@@ -2,10 +2,8 @@ defmodule DiskUsageLogger.MonitorTest do
   use ExUnit.Case
 
   describe "DiskUsageLogger.Monitor" do
-
-    test "start_link/0"  do
-      {status, pid} = DiskUsageLogger.Monitor.start_link()
-      assert status == :ok
+    test "start_link/0" do
+      pid = start_link_supervised!(DiskUsageLogger.Monitor)
       assert Process.alive?(pid)
     end
 
@@ -25,8 +23,8 @@ defmodule DiskUsageLogger.MonitorTest do
       # this test will really vary from environment to environment, so we just want to be sure
       # that we got a list of at least one element back and that it's first element contained
       # an integer value in the slot where we would expect it to be
-      [report |_] = DiskUsageLogger.Monitor.get_disk_data()
-      assert is_integer elem(report, 2)
+      [report | _] = DiskUsageLogger.Monitor.get_disk_data()
+      assert is_integer(elem(report, 2))
     end
   end
 end
