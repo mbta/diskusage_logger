@@ -59,6 +59,8 @@ jobs:
         run: mix format --check-formatted
       - name: Run tests
         run: mix test
+      - name: Run sobelow
+        run: mix sobelow --no-router
       - uses: mbta/actions/dialyzer@2c88be6542aa1b129d6a273cae070af9b1e7c076 # v2.22
   zizmor:
     name: Run zizmor 🌈

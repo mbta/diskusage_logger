@@ -46,9 +46,10 @@ defmodule SystemMetrics.Mixfile do
   # Type "mix help deps" for more examples and options
   defp deps do
     [
-      {:excoveralls, "0.18.5", only: :test},
+      {:dialyxir, "1.4.9", only: [:dev, :test], runtime: false},
       {:ex_doc, "0.40.5", only: :dev, runtime: false},
-      {:dialyxir, "1.4.9", only: [:dev, :test], runtime: false}
+      {:excoveralls, "0.18.5", only: :test},
+      {:sobelow, "0.19.0", only: [:dev, :test], runtime: false}
     ]
   end
 end
